@@ -22,7 +22,10 @@ h1,h2,h3,p{margin:0}
 <style>
 nav{position:sticky;top:0;z-index:5;background:#0B1726;display:flex;flex-wrap:wrap;gap:4px 8px;justify-content:center;padding:10px 16px;font-family:Inter,system-ui,sans-serif}
 nav a{color:#FFFFFF;text-decoration:none;padding:10px 16px;border-radius:999px;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
-nav a:hover,nav a:focus-visible{background:#1C3F6E}
+nav a:hover,nav a:focus-visible{background:#2A5BA8;color:#FFFFFF}
+nav a[aria-current=true]{background:#FFFFFF;color:#0B1726;font-weight:700}
+nav a[aria-current=true]:hover{background:#FFFFFF;color:#0B1726}
+nav a:focus-visible{outline:2px solid #54ECC5;outline-offset:2px}
 article+article{border-top:8px solid #0B1726}
 </style>
 <nav aria-label="Členové týmu"><a href="#eliska">Eliška Petrusová</a><a href="#richard">Richard Bureš</a><a href="#tomas">Tomáš Lessy</a><a href="#zbynek">Zbyněk Fišer</a></nav>
@@ -247,5 +250,17 @@ article+article{border-top:8px solid #0B1726}
 </section>
 </main>
 </div></article>
+<script>
+(function(){
+var links=[].slice.call(document.querySelectorAll('nav a[href^="#"]'));
+var arts=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))});
+function update(){
+  var y=window.scrollY+window.innerHeight*0.35,cur=0;
+  arts.forEach(function(el,i){if(el&&el.offsetTop<=y)cur=i});
+  links.forEach(function(a,i){if(i===cur)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+}
+addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();
+})();
+</script>
 </body>
 </html>
